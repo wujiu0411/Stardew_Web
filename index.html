@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>像素农场自律小站</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=ZCOOL+KuaiLe&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero-panel">
+        <div>
+          <p class="eyebrow">Pixel Focus Farm</p>
+          <h1>星露谷物语画风自律农场</h1>
+          <p class="subtitle">
+            两位像素小人一起学习、赚金币、种作物。每一次专注，都会让农场更热闹一点。
+          </p>
+        </div>
+        <div class="hero-badges">
+          <div class="badge-card">
+            <span>今日总专注</span>
+            <strong id="todayFocusHero">0 分钟</strong>
+          </div>
+          <div class="badge-card">
+            <span>农场总金币</span>
+            <strong id="totalCoinsHero">0 G</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout-grid">
+        <section class="farm-panel">
+          <div class="section-title">
+            <h2>像素农场</h2>
+            <p>学习挣金币，播种后等待成长并收获。</p>
+          </div>
+
+          <div class="farm-scene">
+            <div class="sun"></div>
+            <div class="cloud cloud-left"></div>
+            <div class="cloud cloud-right"></div>
+
+            <div class="player-row">
+              <article class="player-card active" data-player="0">
+                <div class="pixel-avatar avatar-1">
+                  <span class="head"></span>
+                  <span class="body"></span>
+                </div>
+                <div class="player-meta">
+                  <h3>玩家一 晨星</h3>
+                  <p>安静认真型，适合长时间稳扎稳打。</p>
+                </div>
+              </article>
+
+              <article class="player-card" data-player="1">
+                <div class="pixel-avatar avatar-2">
+                  <span class="head"></span>
+                  <span class="body"></span>
+                </div>
+                <div class="player-meta">
+                  <h3>玩家二 小麦</h3>
+                  <p>元气冲刺型，喜欢把每个番茄钟刷满。</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="farm-grid" id="farmGrid" aria-label="农田区域"></div>
+          </div>
+
+          <div class="seed-shop">
+            <div class="section-title compact">
+              <h2>种子小店</h2>
+              <p>金币来自学习时长，可立即用于种植。</p>
+            </div>
+            <div class="shop-list" id="shopList"></div>
+          </div>
+        </section>
+
+        <aside class="dashboard-panel">
+          <section class="focus-panel">
+            <div class="section-title compact">
+              <h2>番茄钟</h2>
+              <p>切换玩家后开始专注，结束后自动结算金币。</p>
+            </div>
+
+            <label class="timer-label" for="focusMinutes">本轮专注时长</label>
+            <select id="focusMinutes" class="pixel-select">
+              <option value="15">15 分钟</option>
+              <option value="25" selected>25 分钟</option>
+              <option value="45">45 分钟</option>
+              <option value="60">60 分钟</option>
+            </select>
+
+            <div class="timer-display">
+              <span id="timerStatus">准备开始</span>
+              <strong id="timerCountdown">25:00</strong>
+              <p id="timerReward">预计获得 50 G</p>
+            </div>
+
+            <div class="timer-actions">
+              <button id="startTimerBtn" class="pixel-btn primary">开始专注</button>
+              <button id="resetTimerBtn" class="pixel-btn">重置</button>
+            </div>
+          </section>
+
+          <section class="stats-panel">
+            <div class="section-title compact">
+              <h2>实时记录</h2>
+              <p>右侧会记录学习与农场数据。</p>
+            </div>
+
+            <div class="overview-cards">
+              <article class="overview-card">
+                <span>今日专注</span>
+                <strong id="todayFocus">0 分钟</strong>
+              </article>
+              <article class="overview-card">
+                <span>累计专注</span>
+                <strong id="totalFocus">0 分钟</strong>
+              </article>
+              <article class="overview-card">
+                <span>已种植</span>
+                <strong id="totalPlanted">0 株</strong>
+              </article>
+              <article class="overview-card">
+                <span>已收获</span>
+                <strong id="totalHarvested">0 株</strong>
+              </article>
+            </div>
+
+            <div class="player-stats" id="playerStats"></div>
+
+            <div class="activity-log-wrap">
+              <div class="log-header">
+                <h3>农场日志</h3>
+                <span id="logCount">0 条</span>
+              </div>
+              <ul class="activity-log" id="activityLog"></ul>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <template id="plotTemplate">
+      <button class="plot" type="button">
+        <span class="plot-inner"></span>
+      </button>
+    </template>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
